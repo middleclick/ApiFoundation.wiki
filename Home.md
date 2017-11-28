@@ -38,3 +38,27 @@ name                                    href                                    
 ----                                    ----                                    ------
 Hello_Create                            v1/Hello                                POST
 ````
+
+````
+PS C:\> $result = invoke-restmethod "http://localhost:60450/v1/hello?customer=1" -method POST -Headers @{"Authorization"="CWSAuth bearer=1,2,3"}
+PS C:\> $result
+
+response                                items                                   _links
+--------                                -----                                   ------
+Hello fake identity                     {@{id=bob; _links=System.Object[]}, ... {@{name=Hello_Get; href=v1/Hello}}
+
+
+PS C:\> $result.items
+
+id                                                          _links
+--                                                          ------
+bob                                                         {}
+foo                                                         {@{name=Hello_Get_id; href=v1/Hello/foo}}
+
+
+PS C:\> $result._links
+
+name                                                        href
+----                                                        ----
+Hello_Get                                                   v1/Hello
+````
