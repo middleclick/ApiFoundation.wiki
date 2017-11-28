@@ -62,3 +62,13 @@ name                                                        href
 ----                                                        ----
 Hello_Get                                                   v1/Hello
 ````
+
+````
+PS C:\> $result = invoke-restmethod "http://localhost:60450/v1?customer=1" -method GET -Headers @{"Authoriz
+ation"="CWSAuth bearer=1,2,3"}
+PS C:\> $result
+
+_links
+------
+{@{name=Hello_Get; href=v1/Hello}}
+````
