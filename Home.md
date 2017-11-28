@@ -72,3 +72,20 @@ _links
 ------
 {@{name=Hello_Get; href=v1/Hello}}
 ````
+
+````
+PS C:\> (invoke-restmethod "http://localhost:60450/v1/hello?customer=1" -method GET -Headers @{"Authorization"="CWSAuth bearer=1,2,3";"x-api-version"="2017-08-30"}).items
+
+id                                                          _links
+--                                                          ------
+bob                                                         {@{name=Hello_Get_id; href=v1/Hello/bob}}
+foo                                                         {@{name=Hello_Get_id; href=v1/Hello/foo}}
+
+
+PS C:\> (invoke-restmethod "http://localhost:60450/v1/hello?customer=1" -method GET -Headers @{"Authorization"="CWSAuth bearer=1,2,3";"x-api-version"="2017-08-31"}).items
+
+id                                                          _links
+--                                                          ------
+bob                                                         {}
+foo                                                         {@{name=Hello_Get_id; href=v1/Hello/foo}}
+````
