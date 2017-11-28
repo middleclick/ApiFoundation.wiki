@@ -16,8 +16,7 @@ Hello
 
 
 ````
-PS C:\> $result = invoke-restmethod http://localhost:60450/v1/hello?customer=1 -method GET -Headers @{"Auth
-orization"="CWSAuth bearer=1,2,3"}
+PS C:\> $result = invoke-restmethod http://localhost:60450/v1/hello?customer=1 -method GET -Headers @{"Authorization"="CWSAuth bearer=1,2,3"}
 PS C:\> $result
 
 response                                items                                   _links
