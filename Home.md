@@ -2,9 +2,7 @@
 
 ````
 PS C:\> invoke-restmethod http://localhost:60450/v1/hello/GET?customer=1 -method GET -Headers @{"Authorization"="CWSAuth bearer=1,2,3"}
-````
 
-````
 response                                                    _links
 --------                                                    ------
 Hello GET from 1, I first saw you at 13:51                  {}
@@ -12,8 +10,32 @@ Hello GET from 1, I first saw you at 13:51                  {}
 
 ````
 PS C:\> invoke-restmethod http://localhost:60450/v1/hello/GET?customer=1 -method GET -Headers @{"Authorization"="CWSAuth bearer=1,2,3";"x-api-version"="2017-08-22"}
+
+Hello
 ````
 
+
 ````
-Hello
+PS C:\> $result = invoke-restmethod http://localhost:60450/v1/hello?customer=1 -method GET -Headers @{"Auth
+orization"="CWSAuth bearer=1,2,3"}
+PS C:\> $result
+
+response                                items                                   _links
+--------                                -----                                   ------
+Hello fake identity                     {@{id=bob; _links=System.Object[]}, ... {@{name=Hello_Create; href=v1/Hello;...
+
+
+PS C:\> $result.items
+
+id                                                          _links
+--                                                          ------
+bob                                                         {}
+foo                                                         {@{name=Hello_Get_id; href=v1/Hello/foo}}
+
+
+PS C:\> $result._links
+
+name                                    href                                    method
+----                                    ----                                    ------
+Hello_Create                            v1/Hello                                POST
 ````
